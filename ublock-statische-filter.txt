@@ -1,6 +1,6 @@
 ! Title: Mobile News Reading
 ! Expires: 1 day
-! Version: 2026.11.26.1
+! Version: 2026.12.17.1
 ! Homepage: https://github.com/obitusde/ublock-filter
 ! ==============================================================================
 ! uBlock Origin Filterliste - Mobile News Reading Focus
@@ -179,6 +179,15 @@ heise.de##a-lightbox.article-image:has(.a-caption__source:has-text("Freepik"))
 ! Treffer, je max. 1 (Aufmacherbild), alle 27 "KI"-Bildnachweise waren
 ! tatsaechlich KI-Bilder. Regex mit Wortgrenze, damit z.B. "KIT" nicht trifft.
 heise.de##a-lightbox.article-image:has(.a-caption__source:has-text(/\bKI\b/))
+! Neu 17.12.2026 (Nutzerwunsch): statt jede Agentur einzeln aufzulisten, jetzt
+! generell ueber das Wort "Symbolbild" in der Bildunterschrift erkannt - heise
+! kennzeichnet damit explizit Illustrationsfotos ohne direkten Bezug zum
+! Ereignis, unabhaengig von der Agentur (Beispiel: "Symbolbild eines
+! Sattelzugs (Bild: Uber Freight)"). Deckt dadurch auch bisher nicht gelistete
+! Quellen ab. NICHT live verifiziert (kein Browserzugriff beim Einbau) - bitte
+! nach dem Update ein paar Artikel pruefen, ob echte Ereignisfotos faelschlich
+! als "Symbolbild" erfasst werden.
+heise.de##a-lightbox.article-image:has(.a-caption__source:has-text("Symbolbild"))
 
 ! --- srf.ch (verifiziert & korrigiert 27.08.2026, ergaenzt 13.10.2026) ---
 ! Bleibt sichtbar: Titel/Lead/Autor (header.article-header) und der komplette
